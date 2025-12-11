@@ -1,0 +1,25 @@
+body {
+    background-color: #dad7cd;
+    border: 5px solid hotpink !important;
+}
+
+
+.custom-navbar {
+    background-color: #3a5a40;
+}
+
+.custom-navbar .nav-link {
+  text-decoration: none !important;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link:focus {
+  text-decoration: underline !important;
+}
+
+
+.navbar-brand img {
+  margin-right: 8px; 
+  vertical-align: middle; 
+}
+

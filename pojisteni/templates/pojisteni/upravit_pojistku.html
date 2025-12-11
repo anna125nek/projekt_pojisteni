@@ -1,0 +1,36 @@
+{% extends "pojisteni/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Upravit pojistku</h2>
+    <form method="POST" class="mt-4">
+        {% csrf_token %}
+
+        <!-- Typ pojistky -->
+        <div class="mb-3">
+            <label for="id_typ" class="form-label">Typ pojistky</label>
+            <select name="typ_pojistky" class="form-select" id="id_typ">
+                <option value="Start" {% if form.instance.typ_pojistky == "Start" %}selected{% endif %}>Start</option>
+                <option value="Adventure" {% if form.instance.typ_pojistky == "Adventure" %}selected{% endif %}>Adventure</option>
+                <option value="Freedom" {% if form.instance.typ_pojistky == "Freedom" %}selected{% endif %}>Freedom</option>
+            </select>
+        </div>
+
+        <!-- Platnost od -->
+        <div class="mb-3">
+            <label for="id_datum_od" class="form-label">Platnost od</label>
+            <input type="date" name="platnost_od" class="form-control" id="id_datum_od" value="{{ form.instance.platnost_od|date:'Y-m-d' }}">
+        </div>
+
+        <!-- Platnost do -->
+        <div class="mb-3">
+            <label for="id_datum_do" class="form-label">Platnost do</label>
+            <input type="date" name="platnost_do" class="form-control" id="id_datum_do" value="{{ form.instance.platnost_do|date:'Y-m-d' }}">
+        </div>
+
+        <button type="submit" class="btn btn-secondary">Upravit pojistku</button>
+        <a href="{% url 'pojisteni:dashboard' %}" class="btn btn-secondary">Zpět na profil</a>
+    </form>
+</div>
+{% endblock %}

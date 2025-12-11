@@ -1,0 +1,21 @@
+{% extends "pojisteni/base.html" %}
+{% load static %}
+
+{% block content %}
+<div id="dashboard-cards">
+    <div class="cards-container" style="justify-content: center;">
+        <div class="card-item" style="max-width: 400px; width: 100%;">
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-custom mt-3 w-100">Přihlásit se</button>
+                </form>
+                <p class="mt-3 text-center">
+                    Nemáš účet? <a href="{% url 'uzivatele:registrace' %}">Registrovat se</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "pojisteni/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Sjednat pojistku</h2>
+    <form method="POST" class="mt-4">
+        {% csrf_token %}
+
+        <!-- Typ pojistky -->
+        <div class="mb-3">
+            <label for="id_typ" class="form-label">Typ pojistky</label>
+            <select name="typ" class="form-select" id="id_typ">
+                <option value="Start">Start</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Freedom">Freedom</option>
+            </select>
+        </div>
+
+        <!-- Platnost od -->
+        <div class="mb-3">
+            <label for="id_datum_od" class="form-label">Platnost od</label>
+            <input type="date" name="datum_od" class="form-control" id="id_datum_od">
+        </div>
+
+        <!-- Platnost do -->
+        <div class="mb-3">
+            <label for="id_datum_do" class="form-label">Platnost do</label>
+            <input type="date" name="datum_do" class="form-control" id="id_datum_do">
+        </div>
+
+        <button type="submit" class="btn btn-secondary">Sjednat pojistku</button>
+        <a href="{% url 'pojisteni:dashboard' %}" class="btn btn-secondary">Zpět na profil</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "pojisteni/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero-dashboard py-3">
+    <h1>Vítej {{ jmeno_osloveni }}</h1>
+    <p>Zde najdeš veškeré informace o svém účtu a pojištění.</p>
+</section>
+
+<section class="dashboard-content container">
+    <div class="row g-4">
+
+        <!-- Profil -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    Tvůj profil
+                </div>
+                <div class="card-body">
+                    <p><strong>Jméno:</strong> {{ profil.jmeno }} {{ profil.prijmeni }}</p>
+                    <p><strong>Email:</strong> {{ profil.email }}</p>
+                    <p><strong>Telefon:</strong> {{ profil.telefon }}</p>
+                    <p><strong>Adresa:</strong> {{ profil.ulice }}, {{ profil.mesto }}, {{ profil.psc }}</p>
+                    <a href="{% url 'pojisteni:profil_upravit' %}">Upravit profil</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pojistky -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    Vaše pojistky
+                </div>
+                <div class="card-body">
+                    {% if pojistky %}
+                 <ul class="list-group list-group-flush">
+                {% for p in pojistky %}
+                <li class="list-group-item">
+                <a href="{% url 'pojisteni:detail_pojistky' p.id %}">
+                    {{ p.typ_pojistky }} ({{ p.platnost_od|date:"d.m.Y" }} – {{ p.platnost_do|date:"d.m.Y" }})
+                </a>
+                </li>
+        {% endfor %}
+                </ul>
+{% else %}
+    <p>Nemáte sjednané žádné pojistky.</p>
+{% endif %}
+
+                    <a href="{% url 'pojisteni:pridat_pojistku' %}" class="btn mt-3">Sjednat pojistku</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="dashboard-info">
+    <a href="#dashboard-cards" class="packages-link">Prohlédni si naše balíčky pojištění</a>
+    <p>Vyber si ten pravý balíček, který ti nejlépe vyhovuje.</p>
+    <p>Máme pro tebe 3 základní balíčky pojištění, které si můžeš podrobně prohlédnout níže. 
+       Chceš-li komplexnější pojištění, náš asistent ti rád poradí a připraví řešení přesně pro tebe.</p>
+</section>
+
+<section id="dashboard-cards">
+    <div class="cards-container">
+        <div class="card-item">
+            <h3>START</h3>
+            <p>Základní balíček pro klidné cesty a běžné aktivity.</p>
+        </div>
+        <div class="card-item">
+            <h3>ADVENTURE</h3>
+            <p>Rozšířené pojištění pro ty, kdo hledají dobrodružství a adrenalin.</p>
+        </div>
+        <div class="card-item">
+            <h3>FREEDOM</h3>
+            <p>Individuální řešení pro ty, kteří žijí naplno a chtějí jistotu bez limitů.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

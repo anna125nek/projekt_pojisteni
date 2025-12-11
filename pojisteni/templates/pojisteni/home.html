@@ -1,0 +1,71 @@
+{% extends "pojisteni/base.html" %}
+{% load static %}
+
+{% block main_wrapper_class %}container-fluid p-0{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SEKCE ===== -->
+<header class="hero">
+    <img src="{% static 'pojisteni/images/hory.JPG' %}" alt="hory" class="hero-image">
+    <div class="hero-overlay"></div>
+
+    <div class="top-link">
+        <a href="{% url 'uzivatele:prihlaseni' %}">Přihlášení</a>
+        <a href="{% url 'uzivatele:registrace' %}">Registrace</a>
+    </div>
+
+    <div class="welcome-text">
+        <h1>Pojištění, které chápe tvůj životní styl.</h1>
+        <p>- zajisti si klid i v těch nejdivočejších chvílích -</p>
+    </div>
+
+    <div class="hero-buttons">
+        <a href="#info" class="hero-button primary">Chci vědět víc</a>
+    </div>
+</header>
+
+<!-- ===== SEKCE INFO ===== -->
+<section id="info">
+    <div class="text-start">
+        <p id="info-text1">
+        Život mimo komfortní zónu přináší spoustu zážitků – a někdy i nečekané situace. 
+        Naše rizikové pojištění je určené pro všechny, kteří cestují, sportují nebo pracují v zahraničí, 
+        a chtějí mít jistotu, že jsou chráněni i v těch nejodvážnějších chvílích.
+    </p>
+
+    <p id="info-text2">
+        Poskytujeme jednoduchou správu smluv a 
+        možnost rychle ověřit stav pojištění odkudkoli na světě. 
+    </p>
+    <p id="info-text3">
+        Naším cílem je, aby pojištění nebylo jen formalita – ale přirozená součást života aktivních lidí.
+        Každému klientovi přistupujeme individuálně a pomáháme vytvořit pojištění na míru jeho stylu, aktivitám a plánům.
+    </p>
+    </div>
+    <div class="packages">
+        <a href="#cards" class="packages-link">ZOBRAZIT BALÍČKY</a>
+    </div>
+</section>
+
+<section id="cards">
+  <div class="cards-container">
+    <div class="card-item">
+      <h3>START</h3>
+      <p>Základní balíček pro klidné cesty a běžné aktivity.</p>
+    </div>
+
+    <div class="card-item">
+      <h3>ADVENTURE</h3>
+      <p>Rozšířené pojištění pro ty, kdo hledají dobrodružství a adrenalin.</p>
+    </div>
+
+    <div class="card-item">
+      <h3>FREEDOM</h3>
+      <p>Individuální řešení pro ty, kteří žijí naplno a chtějí jistotu bez limitů.</p>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

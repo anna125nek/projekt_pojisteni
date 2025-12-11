@@ -1,0 +1,31 @@
+{% extends "pojisteni/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Detail pojistky</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            {{ pojistka.typ_pojistky }}
+        </div>
+        <div class="card-body">
+            <p><strong>Pojistěný:</strong> {{ pojistka.profil.jmeno }} {{ pojistka.profil.prijmeni }}</p>
+            {% if pojistka.castka %}
+                <p><strong>Částka:</strong> {{ pojistka.castka }} Kč</p>
+            {% endif %}
+            <p><strong>Platnost:</strong> {{ pojistka.platnost_od|date:"d.m.Y" }} – {{ pojistka.platnost_do|date:"d.m.Y" }}</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+            
+            <a href="{% url 'pojisteni:upravit_pojistku' pojistka.id %}" class="btn">Upravit</a>
+            
+            <form action="{% url 'pojisteni:smazat_pojistku' pojistka.id %}" method="POST" onsubmit="return confirm('Opravdu chcete smazat tuto pojistku?');">
+            {% csrf_token %}
+            <button type="submit" class="btn">Smazat</button>
+            </form>
+            
+            <a href="{% url 'pojisteni:dashboard' %}" class="btn">Zpět na profil</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
