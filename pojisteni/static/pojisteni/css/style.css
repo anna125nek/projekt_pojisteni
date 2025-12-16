@@ -7,6 +7,7 @@ body {
     scroll-behavior: smooth;
 }
 
+
 a {
     text-decoration: none;
     color: inherit;
@@ -387,26 +388,26 @@ footer {
 
 
 
-.prihlaseni {
-    background-color: purple;
-}
+
 
 /* LOGIN/REGISTRACE KARTA */
 .cards-container {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 80vh;  
-    gap: 40px;
-    flex-wrap: wrap;
+    justify-content: center; /* horizontální střed */
+    align-items: center;     /* vertikální střed */
+    min-height: 100vh;       /* celá výška okna */
+    padding: 20px;
+    min-height: 80vh;
 }
+
 
 .card-item {
     background-color: #f7f7f5; 
     border-radius: 12px;
     padding: 30px 25px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 600px; /* šířka karty */
+    max-width: 100%; /* aby se na mobilu nepřekročila šířka */
 }
 
 .card-item:hover {
@@ -427,6 +428,21 @@ footer {
 .card-body {
     padding: 20px 10px;
 }
+
+.registration-wrapper {
+    display: flex;
+    justify-content: center; /* horizontální centrování */
+    align-items: center;     /* vertikální centrování */
+    min-height: calc(100vh - 60px); /* 60px pokud máš navbar nahoře */
+    padding: 20px;
+}
+
+.registration-card {
+    width: 400px;
+    max-width: 90%;
+    color: #3a5a40;
+}
+
 
 .btn-custom {
     background-color: #3a5a40;
@@ -456,8 +472,22 @@ footer {
     margin-top: 10px;
 }
 
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* dvě sloupce */
+    gap: 10px 15px;
+}
 
-/* .registrace {
-    
-} */
+.form-grid label {
+    display: block;
+    font-weight: 500;
+}
+
+.form-grid input {
+    width: 100%;
+}
+
+
+
+
 

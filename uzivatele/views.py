@@ -1,32 +1,36 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login, logout
 from pojisteni.models import Profil
+from .forms import RegistraceForm
 
 def registrace(request):
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = RegistraceForm(request.POST)
         if form.is_valid():
-            user = form.save()
-            login(request, user)
+            user = form.save(commit=False)
+            user.first_name = form.cleaned_data["jmeno"]
+            user.last_name = form.cleaned_data["prijmeni"]
+            user.email = form.cleaned_data["email"]
+            user.save()
 
             
-            Profil.objects.get_or_create(
+            Profil.objects.create(
                 uzivatel=user,
-                defaults={
-                    "jmeno": user.first_name or "Jmeno",
-                    "prijmeni": user.last_name or "Prijmeni",
-                    "email": user.email or "email@example.com",
-                    "telefon": "",
-                    "ulice": "",
-                    "mesto": "",
-                    "psc": "",
-                }
+                jmeno=form.cleaned_data["jmeno"],
+                prijmeni=form.cleaned_data["prijmeni"],
+                email=form.cleaned_data["email"],
+                telefon=form.cleaned_data["telefon"],
+                ulice=form.cleaned_data["ulice"],
+                mesto=form.cleaned_data["mesto"],
+                psc=form.cleaned_data["psc"],
             )
+
+            login(request, user)
 
             return redirect('pojisteni:dashboard')
     else:
-        form = UserCreationForm()
+        form = RegistraceForm()
     return render(request, 'uzivatele/registrace.html', {'form': form})
 
 

@@ -17,10 +17,10 @@
     <title>{% block title %} POJIŠTĚNÍ {% endblock %}</title>
 </head>
 <body>
-    {% if request.resolver_match.url_name != 'home' %}
+    {% if user.is_authenticated %}
     <nav class="navbar navbar-expand-lg custom-navbar">
         <div class="container d-flex justify-content-between align-items-center">
-            <a class="navbar-brand" href="{% url 'pojisteni:home' %}">Pojištění</a>
+            <a class="navbar-brand" href="{% url 'pojisteni:dashboard' %}">Pojištění</a>
             <a class="nav-link" href="{% url 'uzivatele:odhlaseni' %}">Odhlásit se</a>
         </div>
     </nav>
@@ -31,9 +31,10 @@
             {% block content %}{% endblock %}
         </div>
     </main>
-    
+
     <footer class="footer text-center py-3 mt-auto">
-    <p>© 2025 Pojištění. | Created by Anna Nekolová</p>
+        <p>© 2025 Pojištění. | Created by Anna Nekolová</p>
     </footer>
 </body>
+
 </html>
